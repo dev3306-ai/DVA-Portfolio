@@ -1,0 +1,1224 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Kothari | Portfolio</title>
+    <style>
+      :root {
+        --bg: #0d1117;
+        --bg-strong: #010409;
+        --panel: #161b22;
+        --panel-soft: #1b222c;
+        --border: #30363d;
+        --text: #e6edf3;
+        --muted: #8b949e;
+        --link: #58a6ff;
+        --accent: #f78166;
+        --green: #3fb950;
+        --yellow: #d29922;
+        --violet: #bc8cff;
+        --shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+        color-scheme: dark;
+        font-family:
+          -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+          sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        min-height: 100vh;
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      a {
+        color: var(--link);
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      button,
+      input {
+        font: inherit;
+      }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 64px;
+        padding: 14px 24px;
+        background: rgba(1, 4, 9, 0.92);
+        border-bottom: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+      }
+
+      .mark {
+        display: grid;
+        width: 34px;
+        height: 34px;
+        flex: 0 0 auto;
+        place-items: center;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        background: var(--panel);
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .brand-text {
+        min-width: 0;
+      }
+
+      .brand-name {
+        display: block;
+        overflow: hidden;
+        color: var(--text);
+        font-weight: 700;
+        line-height: 1.2;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .brand-role {
+        display: block;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .icon-btn,
+      .text-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 34px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: #21262d;
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          background 160ms ease,
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .icon-btn {
+        width: 36px;
+        padding: 0;
+      }
+
+      .text-btn {
+        padding: 5px 14px;
+        font-weight: 600;
+      }
+
+      .icon-btn:hover,
+      .text-btn:hover {
+        background: #30363d;
+        border-color: #6e7681;
+        text-decoration: none;
+      }
+
+      .text-btn.primary {
+        background: #238636;
+        border-color: rgba(240, 246, 252, 0.12);
+        color: #fff;
+      }
+
+      .text-btn.primary:hover {
+        background: #2ea043;
+      }
+
+      .icon {
+        width: 16px;
+        height: 16px;
+        fill: currentColor;
+        flex: 0 0 auto;
+      }
+
+      .layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 296px) minmax(0, 1fr);
+        gap: 28px;
+        width: min(1280px, 100%);
+        margin: 0 auto;
+        padding: 28px 24px 44px;
+      }
+
+      .profile {
+        min-width: 0;
+      }
+
+      .profile-top {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .avatar {
+        width: min(220px, 100%);
+        aspect-ratio: 1;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        object-fit: cover;
+        background: var(--panel);
+      }
+
+      .name-block h1,
+      .name-block p {
+        margin: 0;
+      }
+
+      .name-block h1 {
+        color: var(--text);
+        font-size: 26px;
+        line-height: 1.2;
+      }
+
+      .username {
+        color: var(--muted);
+        font-size: 20px;
+        font-weight: 300;
+        line-height: 1.25;
+      }
+
+      .bio {
+        margin: 16px 0;
+        color: var(--text);
+        font-size: 16px;
+      }
+
+      .sidebar-section {
+        padding: 18px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .sidebar-section h2 {
+        margin: 0 0 10px;
+        color: var(--text);
+        font-size: 16px;
+      }
+
+      .details {
+        display: grid;
+        gap: 8px;
+        padding: 0;
+        margin: 18px 0 0;
+        list-style: none;
+      }
+
+      .details li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+        color: var(--text);
+        word-break: break-word;
+      }
+
+      .details .icon {
+        color: var(--muted);
+      }
+
+      .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 2px 10px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .content {
+        min-width: 0;
+      }
+
+      .tabs {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border-bottom: 1px solid var(--border);
+        overflow-x: auto;
+      }
+
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 48px;
+        padding: 0 16px;
+        border-bottom: 2px solid var(--accent);
+        color: var(--text);
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .count {
+        display: inline-grid;
+        min-width: 22px;
+        height: 20px;
+        place-items: center;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: rgba(110, 118, 129, 0.38);
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) auto;
+        gap: 14px;
+        align-items: center;
+        padding: 18px 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .search {
+        width: 100%;
+        min-height: 36px;
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        outline: none;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .search:focus {
+        border-color: var(--link);
+        box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.24);
+      }
+
+      .filters {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .filter {
+        min-height: 32px;
+        padding: 4px 13px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        background: #21262d;
+        color: var(--text);
+        cursor: pointer;
+      }
+
+      .filter:hover {
+        background: #30363d;
+      }
+
+      .filter.active {
+        border-color: var(--link);
+        background: var(--link);
+        color: #fff;
+      }
+
+      .repo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 20px 0 28px;
+      }
+
+      .repo-card {
+        display: flex;
+        min-width: 0;
+        min-height: 340px;
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+        color: var(--text);
+        cursor: pointer;
+        flex-direction: column;
+        text-align: left;
+        transition:
+          border-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .repo-card:hover {
+        border-color: #6e7681;
+        transform: translateY(-2px);
+      }
+
+      .cover {
+        width: 100%;
+        height: 142px;
+        border-bottom: 1px solid var(--border);
+        background: var(--panel);
+        object-fit: cover;
+      }
+
+      .repo-body {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        padding: 16px;
+      }
+
+      .repo-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 8px;
+      }
+
+      .repo-title {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        min-width: 0;
+        color: var(--link);
+        font-size: 15px;
+        font-weight: 700;
+        line-height: 1.35;
+        word-break: break-word;
+      }
+
+      .repo-title .icon {
+        margin-top: 2px;
+        color: var(--muted);
+      }
+
+      .public {
+        flex: 0 0 auto;
+        padding: 0 7px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 19px;
+      }
+
+      .repo-desc {
+        display: -webkit-box;
+        flex: 1;
+        margin: 0 0 14px;
+        overflow: hidden;
+        color: var(--muted);
+        font-size: 13px;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 3;
+        line-clamp: 3;
+      }
+
+      .topics {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
+      }
+
+      .topic {
+        display: inline-flex;
+        align-items: center;
+        min-height: 22px;
+        padding: 0 9px;
+        border-radius: 999px;
+        background: rgba(56, 139, 253, 0.12);
+        color: var(--link);
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .repo-meta {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        color: var(--muted);
+        font-size: 12px;
+        flex-wrap: wrap;
+      }
+
+      .lang-dot {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        margin-right: 5px;
+        border-radius: 50%;
+        vertical-align: -1px;
+      }
+
+      .empty {
+        display: none;
+        grid-column: 1 / -1;
+        padding: 44px 18px;
+        border: 1px dashed var(--border);
+        border-radius: 8px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .contrib {
+        overflow: hidden;
+        padding: 16px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--bg);
+      }
+
+      .contrib-title {
+        margin: 0 0 12px;
+        color: var(--text);
+        font-size: 16px;
+        font-weight: 500;
+      }
+
+      .graph {
+        display: grid;
+        grid-template-columns: repeat(40, 1fr);
+        gap: 3px;
+      }
+
+      .sq {
+        aspect-ratio: 1;
+        min-width: 8px;
+        border-radius: 2px;
+        background: #161b22;
+        outline: 1px solid rgba(255, 255, 255, 0.04);
+        outline-offset: -1px;
+      }
+
+      .level-1 {
+        background: #0e4429;
+      }
+      .level-2 {
+        background: #006d32;
+      }
+      .level-3 {
+        background: #26a641;
+      }
+      .level-4 {
+        background: #39d353;
+      }
+
+      .site-footer {
+        width: min(1280px, 100%);
+        margin: 0 auto;
+        padding: 26px 24px 42px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        text-align: center;
+      }
+
+      .footer-links {
+        display: flex;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 8px;
+        flex-wrap: wrap;
+      }
+
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        padding: 18px;
+        background: rgba(1, 4, 9, 0.72);
+        opacity: 0;
+        visibility: hidden;
+        transition:
+          opacity 180ms ease,
+          visibility 180ms ease;
+      }
+
+      .modal.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      .dialog {
+        display: grid;
+        grid-template-rows: auto minmax(0, 1fr) auto;
+        width: min(620px, 100%);
+        max-height: min(720px, 92vh);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--panel);
+        box-shadow: var(--shadow);
+        transform: translateY(8px) scale(0.98);
+        transition: transform 180ms ease;
+      }
+
+      .modal.active .dialog {
+        transform: translateY(0) scale(1);
+      }
+
+      .dialog-header,
+      .dialog-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .dialog-footer {
+        justify-content: flex-end;
+        border-top: 1px solid var(--border);
+        border-bottom: 0;
+        flex-wrap: wrap;
+      }
+
+      .dialog-title {
+        min-width: 0;
+        margin: 0;
+        overflow-wrap: anywhere;
+        font-size: 17px;
+        line-height: 1.3;
+      }
+
+      .dialog-body {
+        overflow: auto;
+        padding: 16px;
+      }
+
+      .dialog-image {
+        width: 100%;
+        max-height: 320px;
+        margin-bottom: 14px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        object-fit: cover;
+      }
+
+      .dialog-desc {
+        margin: 0 0 12px;
+        color: var(--text);
+      }
+
+      .dialog-stack {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 860px) {
+        .layout {
+          grid-template-columns: 1fr;
+          gap: 18px;
+          padding: 20px 16px 34px;
+        }
+
+        .profile-top {
+          display: grid;
+          grid-template-columns: 84px minmax(0, 1fr);
+          align-items: center;
+        }
+
+        .avatar {
+          width: 84px;
+        }
+
+        .name-block h1 {
+          font-size: 22px;
+        }
+
+        .username {
+          font-size: 17px;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr;
+        }
+
+        .filters {
+          justify-content: flex-start;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .site-header {
+          align-items: flex-start;
+          flex-direction: column;
+          padding: 12px 16px;
+        }
+
+        .header-actions {
+          width: 100%;
+          justify-content: flex-start;
+        }
+
+        .text-btn {
+          flex: 1;
+        }
+
+        .repo-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .repo-card {
+          min-height: 318px;
+        }
+
+        .graph {
+          grid-template-columns: repeat(20, 1fr);
+        }
+
+        .dialog-footer .text-btn {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Back to top">
+        <span class="mark" id="brand-initials">DK</span>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">Dev Kothari</span>
+          <span class="brand-role" id="brand-role"
+            >Data Analytics Enthusiast</span
+          >
+        </span>
+      </a>
+      <nav class="header-actions" aria-label="Profile links">
+        <a
+          class="icon-btn"
+          id="github-link"
+          href="https://github.com/dev3306-ai"
+          target="_blank"
+          rel="noreferrer"
+          title="GitHub"
+          aria-label="GitHub"
+        >
+          <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"
+            ></path>
+          </svg>
+        </a>
+        <a
+          class="icon-btn"
+          id="linkedin-link"
+          href="https://www.linkedin.com/in/dev-kothari-a42628323/"
+          target="_blank"
+          rel="noreferrer"
+          title="LinkedIn"
+          aria-label="LinkedIn"
+        >
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.61 0 4.27 2.38 4.27 5.47v6.27ZM5.32 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13Zm1.78 13.02H3.54V9H7.1v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"
+            ></path>
+          </svg>
+        </a>
+        <a
+          class="text-btn primary"
+          id="email-link"
+          href="mailto:dev.kothari2024@nst.rishihood.edu.in"
+          >Contact</a
+        >
+      </nav>
+    </header>
+
+    <div class="layout" id="top">
+      <aside class="profile" aria-label="Profile summary">
+        <div class="profile-top">
+          <img
+            class="avatar"
+            id="avatar"
+            src="https://github.com/dev3306-ai.png"
+            alt="Profile photo"
+          />
+          <div class="name-block">
+            <h1 id="full-name">Dev Kothari</h1>
+            <p class="username" id="username">@dev3306-ai</p>
+          </div>
+        </div>
+
+        <p class="bio" id="bio">
+          Data Analytics enthusiast skilled in Python-based EDA and building
+          interactive dashboards with Tableau.
+        </p>
+        <a
+          class="text-btn"
+          id="profile-cta"
+          href="mailto:dev.kothari2024@nst.rishihood.edu.in"
+          >Follow / Contact</a
+        >
+
+        <ul class="details">
+          <li>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M11.536 3.464a5 5 0 0 1 0 7.072L8 14.07l-3.536-3.535a5 5 0 1 1 7.072-7.072v.001Zm1.06 8.132a6.5 6.5 0 1 0-9.192 0l3.535 3.536a1.5 1.5 0 0 0 2.122 0l3.535-3.536ZM8 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"
+              ></path>
+            </svg>
+            <span id="location">India</span>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M1.75 2h12.5C15.216 2 16 2.784 16 3.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.25c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.81L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.81v6.44Zm13-8.18v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88l6.5-3.81Z"
+              ></path>
+            </svg>
+            <a
+              id="email-text"
+              href="mailto:dev.kothari2024@nst.rishihood.edu.in"
+              >dev.kothari2024@nst.rishihood.edu.in</a
+            >
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3.75 0h8.5C13.216 0 14 .784 14 1.75v12.5A1.75 1.75 0 0 1 12.25 16h-8.5A1.75 1.75 0 0 1 2 14.25V1.75C2 .784 2.784 0 3.75 0ZM3.5 1.75v12.5c0 .138.112.25.25.25h8.5a.25.25 0 0 0 .25-.25V1.75a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25ZM8 13a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z"
+              ></path>
+            </svg>
+            <a id="phone-text" href="tel:+918983406021">+91 89834 06021</a>
+          </li>
+          <li>
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .75.75 0 0 1 1.06-1.06 2 2 0 0 0 2.83 0l2.5-2.5a2 2 0 1 0-2.83-2.83l-1.25 1.25a.75.75 0 1 1-1.06-1.06Zm-4.69 9.64a2 2 0 0 0 2.83 0l1.25-1.25a.75.75 0 1 1 1.06 1.06l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .75.75 0 1 1-1.06 1.06 2 2 0 0 0-2.83 0l-2.5 2.5a2 2 0 0 0 0 2.83Z"
+              ></path>
+            </svg>
+            <a
+              id="website-text"
+              href="https://github.com/dev3306-ai"
+              target="_blank"
+              rel="noreferrer"
+              >github.com/dev3306-ai</a
+            >
+          </li>
+        </ul>
+
+        <section class="sidebar-section" aria-labelledby="skills-title">
+          <h2 id="skills-title">Skills</h2>
+          <div class="badges" id="skills"></div>
+        </section>
+      </aside>
+
+      <main class="content">
+        <nav class="tabs" aria-label="Portfolio sections">
+          <div class="tab">
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.493 2.493 0 0 1 4.5 9h8V1.5ZM5 12.25v3.25a.25.25 0 0 0 .4.2l1.45-1.087a.25.25 0 0 1 .3 0L8.6 15.7a.25.25 0 0 0 .4-.2v-3.25a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"
+              ></path>
+            </svg>
+            Projects <span class="count" id="visible-count">0</span>
+          </div>
+        </nav>
+
+        <section class="toolbar" aria-label="Project filters">
+          <input
+            class="search"
+            id="search"
+            type="search"
+            placeholder="Find a project..."
+            autocomplete="off"
+          />
+          <div class="filters" id="filters"></div>
+        </section>
+
+        <section class="repo-grid" id="projects" aria-live="polite">
+          <p class="empty" id="empty">
+            No projects match your search or filter.
+          </p>
+        </section>
+
+        <section class="contrib" aria-labelledby="contrib-title">
+          <h2 class="contrib-title" id="contrib-title">
+            Portfolio activity this year
+          </h2>
+          <div class="graph" id="graph" aria-hidden="true"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="site-footer">
+      <div>
+        &copy; <span id="year"></span>
+        <span id="footer-name">Dev Kothari</span>. Built as a GitHub-style
+        portfolio.
+      </div>
+      <div class="footer-links">
+        <a
+          id="footer-github"
+          href="https://github.com/dev3306-ai"
+          target="_blank"
+          rel="noreferrer"
+          >GitHub</a
+        >
+        <a
+          id="footer-linkedin"
+          href="https://www.linkedin.com/in/dev-kothari-a42628323/"
+          target="_blank"
+          rel="noreferrer"
+          >LinkedIn</a
+        >
+        <a id="footer-email" href="mailto:dev.kothari2024@nst.rishihood.edu.in">Contact</a>
+      </div>
+    </footer>
+
+    <div
+      class="modal"
+      id="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <div class="dialog">
+        <div class="dialog-header">
+          <h2 class="dialog-title" id="modal-title">Project</h2>
+          <button
+            class="icon-btn"
+            id="modal-close"
+            type="button"
+            aria-label="Close project details"
+            title="Close"
+          >
+            <svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+              <path
+                d="M3.72 3.72a.75.75 0 0 1 1.06 0L8 6.94l3.22-3.22a.75.75 0 1 1 1.06 1.06L9.06 8l3.22 3.22a.75.75 0 1 1-1.06 1.06L8 9.06l-3.22 3.22a.75.75 0 0 1-1.06-1.06L6.94 8 3.72 4.78a.75.75 0 0 1 0-1.06Z"
+              ></path>
+            </svg>
+          </button>
+        </div>
+        <div class="dialog-body">
+          <img class="dialog-image" id="modal-image" src="" alt="" />
+          <p class="dialog-desc" id="modal-desc"></p>
+          <p class="dialog-stack" id="modal-stack"></p>
+        </div>
+        <div class="dialog-footer">
+          <button class="text-btn" id="modal-cancel" type="button">
+            Cancel
+          </button>
+          <a
+            class="text-btn primary"
+            id="modal-link"
+            href="#"
+            target="_blank"
+            rel="noreferrer"
+            >View Project</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const profile = {
+        name: "Dev Kothari",
+        username: "dev3306-ai",
+        role: "Data Analytics Enthusiast",
+        initials: "DK",
+        location: "India",
+        email: "dev.kothari2024@nst.rishihood.edu.in",
+        phone: "+918983406021",
+        phoneLabel: "+91 89834 06021",
+        github: "https://github.com/dev3306-ai",
+        linkedin: "https://www.linkedin.com/in/dev-kothari-a42628323/",
+        websiteLabel: "github.com/dev3306-ai",
+        avatar:
+          "https://github.com/dev3306-ai.png",
+        bio: "Data Analytics enthusiast skilled in Python-based EDA and building interactive dashboards with Tableau. I transform raw data into actionable insights through structured analysis and visualization.",
+        skills: [
+          "Python",
+          "Pandas",
+          "NumPy",
+          "Matplotlib",
+          "Tableau",
+          "Power BI",
+          "Excel",
+          "PostgreSQL",
+          "MySQL",
+          "EDA",
+          "Dashboards",
+          "Data Visualization",
+        ],
+      };
+
+      const projects = [
+        {
+          title: "NYC-Airbnb-Market-Analysis",
+          category: "Python",
+          language: "Python",
+          color: "#d29922",
+          image:
+            "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+          link: "https://github.com/dev3306-ai/NYC-Airbnb-Market-Analysis-Python-Tableau",
+          description:
+            "Explored, cleaned, and visualized over 100,000 NYC Airbnb listings to uncover key trends in pricing, location, and host behavior.",
+          topics: ["python", "tableau", "data-analysis"],
+        },
+        {
+          title: "HotBox-Pizza-Delivery-Analytics",
+          category: "Tableau",
+          language: "Tableau",
+          color: "#f78166",
+          image:
+            "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80",
+          link: "https://github.com/dev3306-ai/HotBox-Analytics-Pizza-Delivery-Dashboard",
+          description: "Pizza delivery analytics project involving data cleaning, EDA, and an interactive Tableau dashboard to analyze delivery durations, order values, and weather impacts.",
+          topics: ["tableau", "python", "analytics"],
+        },
+        {
+          title: "Consumer-Lending-Risk-Dashboard",
+          category: "Excel",
+          language: "Excel",
+          color: "#3fb950",
+          image:
+            "https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80",
+          link: "https://github.com/yg2505/DVA_capstone",
+          description: "Analyzed 50,000 consumer loans to build a structured risk dashboard identifying default patterns across loan sizes and interest rates.",
+          topics: ["excel", "dashboard", "risk-analysis"],
+        },
+        {
+          title: "UK-Road-Safety-Analysis",
+          category: "Python",
+          language: "Python",
+          color: "#d29922",
+          image:
+            "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
+          link: "https://github.com/Deepanshu-Nst/SectionE_G-4_UK-Road-Safety",
+          description: "End-to-end data pipeline cleaning and analyzing UK road accident records. Processed raw datasets into dashboard-ready formats using Python and Pandas.",
+          topics: ["python", "pandas", "data-cleaning"],
+        },
+      ];
+
+      const icons = {
+        repo: '<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5v-9Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.493 2.493 0 0 1 4.5 9h8V1.5ZM5 12.25v3.25a.25.25 0 0 0 .4.2l1.45-1.087a.25.25 0 0 1 .3 0L8.6 15.7a.25.25 0 0 0 .4-.2v-3.25a.25.25 0 0 0-.25-.25h-3.5a.25.25 0 0 0-.25.25Z"></path></svg>',
+      };
+
+      const state = {
+        search: "",
+        topic: "All",
+      };
+
+      const byId = (id) => document.getElementById(id);
+
+      function setLink(id, href) {
+        const element = byId(id);
+        element.href = href;
+      }
+
+      function hydrateProfile() {
+        document.title = `${profile.name} | Portfolio`;
+        byId("brand-initials").textContent = profile.initials;
+        byId("brand-name").textContent = profile.name;
+        byId("brand-role").textContent = profile.role;
+        byId("full-name").textContent = profile.name;
+        byId("username").textContent = `@${profile.username}`;
+        byId("bio").textContent = profile.bio;
+        byId("location").textContent = profile.location;
+        byId("avatar").src = profile.avatar;
+        byId("avatar").alt = `${profile.name} profile photo`;
+        byId("footer-name").textContent = profile.name;
+        byId("website-text").textContent = profile.websiteLabel;
+        byId("website-text").href = profile.github;
+        byId("email-text").textContent = profile.email;
+        byId("email-text").href = `mailto:${profile.email}`;
+        byId("phone-text").textContent = profile.phoneLabel;
+        byId("phone-text").href = `tel:${profile.phone}`;
+
+        setLink("github-link", profile.github);
+        setLink("linkedin-link", profile.linkedin);
+        setLink("email-link", `mailto:${profile.email}`);
+        setLink("profile-cta", `mailto:${profile.email}`);
+        setLink("footer-github", profile.github);
+        setLink("footer-linkedin", profile.linkedin);
+        setLink("footer-email", `mailto:${profile.email}`);
+
+        byId("skills").innerHTML = profile.skills
+          .map((skill) => `<span class="badge">${skill}</span>`)
+          .join("");
+      }
+
+      function getFilters() {
+        return ["All", "Excel", "Python", "Tableau"];
+      }
+
+      function renderFilters() {
+        byId("filters").innerHTML = getFilters()
+          .map((topic) => {
+            const active = topic === state.topic ? " active" : "";
+            return `<button class="filter${active}" type="button" data-topic="${topic}">${topic}</button>`;
+          })
+          .join("");
+
+        document.querySelectorAll(".filter").forEach((button) => {
+          button.addEventListener("click", () => {
+            state.topic = button.dataset.topic;
+            renderFilters();
+            renderProjects();
+          });
+        });
+      }
+
+      function matchesProject(project) {
+        const term = state.search.trim().toLowerCase();
+        const matchesTopic =
+          state.topic === "All" ||
+          project.category === state.topic ||
+          project.language === state.topic ||
+          project.topics.includes(state.topic.toLowerCase());
+        const searchable = [
+          project.title,
+          project.description,
+          project.language,
+          ...project.topics,
+        ]
+          .join(" ")
+          .toLowerCase();
+        return matchesTopic && (!term || searchable.includes(term));
+      }
+
+      function renderProjects() {
+        const visible = projects.filter(matchesProject);
+        const grid = byId("projects");
+        const empty = byId("empty");
+
+        grid.querySelectorAll(".repo-card").forEach((card) => card.remove());
+        byId("visible-count").textContent = visible.length;
+        empty.style.display = visible.length ? "none" : "block";
+
+        visible.forEach((project, index) => {
+          const card = document.createElement("button");
+          card.className = "repo-card";
+          card.type = "button";
+          card.dataset.projectIndex = String(projects.indexOf(project));
+          card.innerHTML = `
+          <img class="cover" src="${project.image}" alt="${project.title} cover image">
+          <div class="repo-body">
+            <div class="repo-heading">
+              <div class="repo-title">${icons.repo}<span>${project.title}</span></div>
+              <span class="public">Public</span>
+            </div>
+            <p class="repo-desc">${project.description}</p>
+            <div class="topics">${project.topics.map((topic) => `<span class="topic">${topic}</span>`).join("")}</div>
+            <div class="repo-meta">
+              <span><span class="lang-dot" style="background:${project.color}"></span>${project.language}</span>
+              <span>Updated ${index + 1}d ago</span>
+            </div>
+          </div>
+        `;
+          card.addEventListener("click", () => openModal(project));
+          grid.insertBefore(card, empty);
+        });
+      }
+
+      function renderGraph() {
+        const graph = byId("graph");
+        const levels = [
+          "",
+          "",
+          "level-1",
+          "level-2",
+          "",
+          "level-3",
+          "",
+          "level-4",
+          "level-1",
+          "",
+        ];
+        graph.innerHTML = Array.from({ length: 200 }, (_, index) => {
+          const level =
+            levels[
+              (index * 7 + index.toString().charCodeAt(0)) % levels.length
+            ];
+          return `<span class="sq ${level}"></span>`;
+        }).join("");
+      }
+
+      function openModal(project) {
+        byId("modal-title").textContent = project.title;
+        byId("modal-image").src = project.image;
+        byId("modal-image").alt = `${project.title} preview`;
+        byId("modal-desc").textContent = project.description;
+        byId("modal-stack").textContent =
+          `Stack: ${project.language} | ${project.topics.join(", ")}`;
+        byId("modal-link").href = project.link;
+        byId("modal").classList.add("active");
+        document.body.style.overflow = "hidden";
+        byId("modal-close").focus();
+      }
+
+      function closeModal() {
+        byId("modal").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      byId("search").addEventListener("input", (event) => {
+        state.search = event.target.value;
+        renderProjects();
+      });
+
+      byId("modal-close").addEventListener("click", closeModal);
+      byId("modal-cancel").addEventListener("click", closeModal);
+      byId("modal").addEventListener("click", (event) => {
+        if (event.target.id === "modal") closeModal();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeModal();
+      });
+
+      byId("year").textContent = new Date().getFullYear();
+      hydrateProfile();
+      renderFilters();
+      renderProjects();
+      renderGraph();
+    </script>
+  </body>
+</html>
